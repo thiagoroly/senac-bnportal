@@ -1,0 +1,1 @@
+(function(a){a.createGalery=function(b){jQuery(b).jCarouselLite({btnPrev:".prev",btnNext:".next",auto:800,speed:1500,visible:6})}})(cty);

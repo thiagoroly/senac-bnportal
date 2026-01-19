@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
+  <xsl:include href="erro.xsl"/>
+  <xsl:decimal-format decimal-separator="," grouping-separator="."/>
+  <xsl:template match="/">
+
+
+   <xsl:choose>
+      <!-- Se ocorrer erro faça -->
+      <xsl:when test="records/record/geral/record/erro != ''">
+        <xsl:apply-templates select="records/record/geral/record/erro"/>
+      </xsl:when>
+      <!-- Se não ocorrer erro faça -->
+      <xsl:otherwise>
+		
+		<!-- Conteudo da pagina -->
+
+   		<table width="80%" cellspacing="0" cellpadding="0" align="center">
+	  	  <tr>
+			<td class="tdTabin" align="center">
+<ul>
+<li>Bases de dados e periódicos on line/Internet</li>
+<li>Bases de dados locais/ internas CD-ROM e on line</li>
+<li>Catalogação na fonte</li>
+<li>Catálogos on-line via web</li>
+<li>Comutação bibliográfica</li>
+<li>Contato via E-mail</li>
+<li>Empréstimo local e interbibliotecas</li>
+<li>FAQ (Questões Freqüentes respondidas)</li>
+<li>Help/Ajuda uso dos recursos</li>
+<li>Informações gerais</li>
+<li>Informações gerenciais</li>
+<li>Inscrição</li>
+<li>Levantamento bibliográfico</li>
+<li>Links</li>
+<li>Lista de periódicos</li>
+<li>Localização periódicos pelo CCN</li>
+</ul>
+		</td>
+	  	  </tr>
+		</table>
+		<br />
+		
+		<!-- Conteudo da pagina -->
+	
+  	  </xsl:otherwise>
+	</xsl:choose>
+
+       
+  </xsl:template>
+</xsl:stylesheet>

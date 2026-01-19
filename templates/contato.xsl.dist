@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
+  <xsl:include href="erro.xsl"/>
+  <xsl:decimal-format decimal-separator="," grouping-separator="."/>
+  <xsl:template match="/">
+
+
+    <xsl:choose>
+      <!-- Se ocorrer erro faça -->
+      <xsl:when test="records/record/geral/record/erro != ''">
+        <xsl:apply-templates select="records/record/geral/record/erro"/>
+      </xsl:when>
+      <!-- Se não ocorrer erro faça -->
+      <xsl:otherwise>
+		
+		<!-- Conteudo da pagina -->
+
+   		<table width="80%" cellspacing="0" cellpadding="0" align="center">
+	  	  <tr>
+			<td class="tdTabin" align="center">
+			Alcir dos Santos Monteiro<br/>
+Davidson de Alencar Leite<br/>
+Fabíola <br/>
+Conceição <br/>
+Henrique Kelmer<br/>
+Guilherme <br/>
+Rafael <br/>
+Robson Paixão<br/>
+Tatiane Lima<br/>
+Valéria Sá
+
+<p><b>Endereço:</b><br/>
+Rua República do Líbano, 61 - Sala 1001<br/>
+Centro - Rio de Janeiro/RJ<br/>
+CEP: 20061-030</p>
+
+<p><b>Telefone / Fax</b>:<br/>
+(21) 2221-8227 / 3216-5000</p>
+
+<p><b>E-mails</b><br/>
+Informações: <a href="mailto:info@contempory.com">info@contempory.com</a><br/>
+Suporte: <a href="mailto:suporte@contempory.com">suporte@contempory.com</a><br/>
+Cursos: <a href="mailto:cursos@contempory.com">cursos@contempory.com</a></p>
+</td>
+	  	  </tr>
+		</table>
+		<br />
+		
+		<!-- Conteudo da pagina -->
+	
+  	  </xsl:otherwise>
+	</xsl:choose>
+
+       
+  </xsl:template>
+</xsl:stylesheet>

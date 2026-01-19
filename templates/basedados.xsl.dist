@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
+  <xsl:include href="erro.xsl"/>
+  <xsl:decimal-format decimal-separator="," grouping-separator="."/>
+  <xsl:template match="/">
+
+	<xsl:choose>
+      <!-- Se ocorrer erro faça -->
+      <xsl:when test="records/record/geral/record/erro != ''">
+        <xsl:apply-templates select="records/record/geral/record/erro"/>
+      </xsl:when>
+      <!-- Se não ocorrer erro faça -->
+      <xsl:otherwise>
+		
+		<!-- Conteudo da pagina -->
+
+   		<table width="80%" cellspacing="0" cellpadding="0" align="center">
+	  	  <tr>
+			<td class="tdTabin" align="center">
+<p><a href="http://www.minerva.ufrj.br" target="_blank">MINERVA</a><br/>
+Sistema de Documentação da UFRJ: Bibliotecas; Arquivos e Museos.</p>
+
+<p><a href="http://bdtd.ibict.br" target="_blank">BDTD</a><br/>
+O IBICT coordena o projeto da Biblioteca Digital de Teses e Dissertações (BDTD), que busca integrar os sistemas de informação de teses e dissertações existentes nas Instituições de Ensino Superior (IES) brasileiras, bem como estimular o registro e a publicação de teses e dissertações em meio eletrônico. </p>
+
+
+<p><a href="http://zippo.vtls.com/cgi-bin/ndltd/chameleon" target="_blank">NDLTD</a><br/>
+Busca integrar os sistemas de informação de teses e dissertações existentes nas Instituições de Ensino Superior (IES) em âmbito Internacional.</p>
+
+
+<p><a href="http://biblioteca.senado.gov.br:8991/F" target="_blank">SENADO</a><br/>
+A Biblioteca do Senado Federal gerencia a Rede Virtual de Bibliotecas - Congresso Nacional - RVBI, que abrange 15 bibliotecas, incluindo a da Câmara dos Deputados, de tribunais superiores, ministérios e órgãos públicos do Distrito Federal.</p>
+
+<p><a href="http://catalogos.bn.br" target="_blank">BIBLIOTECA NACIONAL</a><br/>
+A Biblioteca Nacional tem a missão de salvar guadar memória nacional do Pais. Está em crescente processo de digitalização, contém o mais rico acervo documental do Brasil.</p>
+
+
+<p><a href="http://www4.prefeitura.sp.gov.br/biblioteca/Pesquisa.asp?tp=A" target="_blank">BIBLIOTECA MARIO DE ANDRADE</a><br/>
+O acervo da Biblioteca Mário de Andrade contabiliza mais de 3,2 milhões de itens documentais, conforme estimativa realizada em 2002.</p> 
+
+
+<p><a href="http://bibliotecas-cruesp.usp.br" target="_blank">UNIBIBLIO WEB</a><br/>
+Portal dos Sistemas de Bibliotecas das Universidades Estaduais Paulistas. Promove um  resultado participativo e integrado dos Sistemas das Universidades Estaduais Paulistas, buscando, principalmente, a cooperação, o compartilhamento e a racionalização dos recursos. </p>
+</td>
+	  	  </tr>
+		</table>
+		<br />
+		
+		<!-- Conteudo da pagina -->
+	
+  	  </xsl:otherwise>
+	</xsl:choose>
+
+       
+  </xsl:template>
+</xsl:stylesheet>

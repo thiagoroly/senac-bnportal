@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
+  <xsl:include href="erro.xsl"/>
+  <xsl:decimal-format decimal-separator="," grouping-separator="."/>
+  <xsl:template match="/">
+
+
+	<xsl:choose>
+      <!-- Se ocorrer erro faça -->
+      <xsl:when test="records/record/geral/record/erro != ''">
+        <xsl:apply-templates select="records/record/geral/record/erro"/>
+      </xsl:when>
+      <!-- Se não ocorrer erro faça -->
+      <xsl:otherwise>
+		
+		<!-- Conteudo da pagina -->
+
+   		<table width="80%" cellspacing="0" cellpadding="0" align="center">
+	  	  <tr>
+			<td class="tdTabin" align="center">
+<p align="center"><b>Regulamento da Biblioteca Contempory Informática</b></p>
+
+
+<p><b>1. Horário/dia de funcionamento</b><br/>
+De segunda à sexta-feira, das 07:00 às 22:00h e aos sábados, das 08:00 às 17:00h.</p>
+<blockquote>
+<p>1.1 Atendimento ao usuário<br/>
+De segunda à sexta-feira das 07:00 às 21:30h e aos sábados, das 08:00 às 16:30h.</p>
+</blockquote>
+<p><b>2. Inscrição de alunos</b><br/>
+Automática para alunos, professores, diretoria e coordenações.</p>
+
+<p><b>3. Consulta de material Bibliográfico e audiovisual</b><br/>
+Os materiais da Biblioteca poderão ser consultados e emprestados aos usuários. O usuário poderá retirar 03 (três) livros por empréstimo, pelo prazo de 07 (sete) dias consecutivos, com direito à renovação, caso não exista solicitação e reserva  para  outro usuário. Ao retirar um documento da Biblioteca, o usuário passa a ser responsável por ele. Por esta razão, não deverá fazer empréstimos para terceiros.</p>
+<blockquote>
+<p>3.1  Os periódicos e folhetos da biblioteca podem ser emprestados pelo prazo de 07 (sete) dias, podendo ser renovados por igual período se não houver solicitação de reserva.</p>
+
+<p>3.2. Obras de ficção, biografias e outras de leitura mais geral, podem ser retiradas pelo prazo de 07 (sete) dias, podendo ser renovadas caso não haja solicitação de reserva.</p>
+
+<p>3.3. Os materiais especias (DVD, CDR, CDRW) entre outros,  podem ser emprestados pelo prazo de 01 (um) dia, podendo ser renovados por igual período se não houver solicitação de reserva.
+O(s) usuário(s) poderá(ão)  assistir nas salas de Multimídia os filmes indicados pelos professores. </p>
+
+<p>3.4. O leitor não poderá fazer novos empréstimos enquanto estiver em débito com quaisquer materiais da Biblioteca.</p>
+
+<p>3.5. As renovações poderão ser feitas na Biblioteca, pelo usuário e/ou seu representante com o título em mãos e através de e-mail, caso seja impossível o comparecimento à mesma. A renovação por e-mail só será efetivada após e-mail de resposta da Biblioteca confirmando a operação.<br/>
+         Obs.: A renovação só acontecerá  se não houver reserva do título para outro usuário.</p>
+</blockquote>
+<p><b>4. Reserva de material bibliográfico, audiovisual e eletro-eletrônicos</b><br/>
+Todos os materiais da Biblioteca poderão ser reservados pelos usuários; no caso de estarem emprestados, no ato da devolução ficarão à disposição por 24 horas para retirada pelo novo solicitante. </p>
+
+<p>Os aparelhos eletrônicos deverão ser reservados por email com o nome e telefone do solicitante. Esta reserva será restrita aos Coordenadores e Professores. Caso o aluno venha à Biblioteca fazer a retirada, faz-se necessário estar em mãos um termo de compromisso assinado pelo responsável da reserva. </p>
+
+<p><b>5. Multa pelo atraso na devolução de material bibliográfico e audiovisual</b><br/>
+O atraso na devolução de materiais bibliográficos e audiovisuais acarretará multa de R$ 1,00 (um real) por dia de atraso e, após 15 (quinze) dias de atraso, o valor da multa será dobrado. O valor correspondente à  multa deverá ser pago na Tesouraria da Instituição, em formulário emitido pela Biblioteca Contempory Informática.<br/>
+        Obs.: A Tesouraria encerra o recebimento às 20:00h. Caso o título seja entregue após este                    horário, deverá ser pago no dia útil imeditamente posterior.</p>
+
+<p><b>6. Extravio de material bibliográfico e audiovisual</b><br/>
+O usuário fica obrigado a repor o material bibliográfico e audiovisual danificado ou extraviado. Caso este material não se encontre à disposição no mercado, a direção da Faculdade arbitrará o valor que será pago pelo usuário, devendo o pagamento ser efetuado no prazo máximo de 48 horas, após essa decisão.</p>
+
+<p><b>7. Trabalhos em grupo</b><br/>
+Os trabalhos em grupo devem ser desenvolvidos de forma organizada e relativamente silenciosa. Para uso das cabines de estudo em grupo, faz-se necessário reserva anterior, com nome, telefone e e-mail do solicitante.</p>
+
+<p><b>8. Consulta nos terminais (Internet)</b><br/>
+As consultas serão disponibilizadas através controle do pessoal da Biblioteca. Cada usuário terá um tempo de 30 minutos para pesquisar no período de atendimento da mesma.
+Os terminais estão à disposição dos usuários no período de atendimento da biblioteca.</p>
+	
+<p><b>9. Pesquisas</b><br/>
+As solicitações de pesquisas deverão ser feitas no balcão de atendimento.</p>
+
+<b>10. Disposições gerais</b><br/>
+É proibido utilizar qualquer tipo de caneta, fumar, lanchar, falar alto, atender celular  na Biblioteca.
+
+			</td>
+	  	  </tr>
+		</table>
+		<br />
+		
+		<!-- Conteudo da pagina -->
+	
+  	  </xsl:otherwise>
+	</xsl:choose>
+
+
+       
+  </xsl:template>
+</xsl:stylesheet>

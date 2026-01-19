@@ -1,0 +1,20 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine on
+  RewriteBase /
+  # Example with path # RewriteBase /bnportal2/
+  RewriteRule ^../index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule (en|es|pt-BR) $1/index.html [L]
+  RewriteCond %{HTTP:Accept-Language} ^en$ [NC]
+  RewriteRule ^$ /en/ [R]
+  # Example with path # RewriteRule ^$ /bnportal2/en/ [R]
+  RewriteCond %{HTTP:Accept-Language} ^es$ [NC]
+  RewriteRule ^$ /es/ [R]
+  # Example with path # RewriteRule ^$ /bnportal2/es/ [R]
+  RewriteCond %{HTTP:Accept-Language} ^pt-BR$ [NC]
+  # RewriteCond %{HTTP:Accept-Language} !^es [NC]
+  # RewriteCond %{HTTP:Accept-Language} !^en [NC]
+  RewriteRule ^$ /pt-BR/ [R]
+  # Example with path # RewriteRule ^$ /bnportal2/pt-BR/ [R]
+</IfModule>

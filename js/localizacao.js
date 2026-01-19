@@ -1,0 +1,5 @@
+
+function onCarregadoLocalizacao(){limparImpressao();carregaHintsBusca();if(!is_ie55){new Effect.Parallel([new Effect.SlideDown('imageDataContainer',{sync:true,duration:resizeDuration,from:0.0,to:1.0}),new Effect.Appear('imageDataContainer',{sync:true,duration:resizeDuration})],{duration:resizeDuration,afterFinish:function(){var arrayPageSize=getPageSize();Element.setHeight('overlay',arrayPageSize[1]);}});}else{$('imageDataContainer').show();var arrayPageSize=getPageSize();Element.setHeight('overlay',arrayPageSize[1]);}
+Element.show('bottomNavImprime');Element.hide('loading');}
+function onCarregadoPopup(){limparImpressao();if(!is_ie55){new Effect.Parallel([new Effect.SlideDown('imageDataContainer',{sync:true,duration:resizeDuration,from:0.0,to:1.0}),new Effect.Appear('imageDataContainer',{sync:true,duration:resizeDuration})],{duration:resizeDuration,afterFinish:function(){var arrayPageSize=getPageSize();Element.setHeight('overlay',arrayPageSize[1]);}});}else{$('imageDataContainer').show();var arrayPageSize=getPageSize();Element.setHeight('overlay',arrayPageSize[1]);}
+Element.hide('loading');}

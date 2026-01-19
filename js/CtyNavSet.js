@@ -1,0 +1,3 @@
+
+function carregaTabSetNav(idName){var indextabset=getCookie('indextabset');if(indextabset!=''&&indextabset!='0'){$$('div#'+idName+' li').each(function(el,index){if(indextabset==index){selectTabSetNav(el);}});}}
+function selectTabSetNav(li){var indexAba=0;$A($(li).up('ul').childNodes).each(function(el,index){el.className='';if(li==el){indexAba=index;el.className='selected';}});$('expressao').focus();setCookie('indextabset',indexAba);}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
+  <xsl:include href="erro.xsl"/>
+  <xsl:decimal-format decimal-separator="," grouping-separator="."/>
+  <xsl:template match="/">
+  <!--
+=====================================================
+  Contempory Informática Ltda
+  Automação de Bibliotecas e Centros de Documentação
+
+  Rua República do Líbano, 61/705
+  Centro - Rio de Janeiro
+  Cep: 20061-030
+
+  Tel/Fax: (21) 2221-8227
+  email: info@contempory.com
+  home-page: www.contempory.com
+
+=====================================================
+// -->
+
+	<xsl:variable name="dir_doc" select="records/record/geral/record/dir_doc" />
+    <xsl:variable name="dir_img" select="records/record/geral/record/dir_img" />
+    <xsl:variable name="dir_xsl" select="records/record/geral/record/dir_xsl" />
+    <xsl:variable name="dir_js"  select="records/record/geral/record/dir_js"  />
+    <xsl:variable name="dir_css" select="records/record/geral/record/dir_css" />
+
+	<xsl:choose>
+      <!-- Se ocorrer erro faça -->
+      <xsl:when test="records/record/geral/record/erro != ''">
+        <xsl:apply-templates select="records/record/geral/record/erro"/>
+      </xsl:when>
+      <!-- Se não ocorrer erro faça -->
+      <xsl:otherwise>
+      	
+      	<!-- Conteudo da pagina -->
+      
+ 		  <table width="80%" cellspacing="0" cellpadding="0" align="center">
+        	<tr>
+		  	  <td class="tdTabin"><img src="{$dir_img}homeBiblio1.jpg" hspace="3" align="left"/>
+                A Biblioteca data de julho de 1998 com o início dos cursos de Turismo, 
+                Ciências Contábeis e Administração: Habilitação em Administração 
+                Hoteleira. Criada com a finalidade de fornecer à comunidade acadêmica 
+                apoio bibliográfico e suporte informacional, necessário ao desenvolvimento 
+                dos programas de ensino, atende a pesquisadores em geral, reservando-se, 
+                no entanto, ao direito de emprestar seu material bibliográfico impresso 
+                somente aos professores, alunos e funcionários da Instituição. 
+			    <p><xsl:text>Contando hoje com 12 cursos, a Biblioteca expandiu 
+                seu espaço físico com intuito de oferecer mais conforto e qualidade 
+                no ambiente de estudo para os seus usuários. </xsl:text></p>
+                <xsl:text>A Biblioteca permanece aberta a disposição de seus usuários, de 2ª 
+                à 6ª feira nos horários de 7h15min às 22h e aos sábados, das 8h às 
+                12h. </xsl:text>
+          	  </td>
+			</tr>
+		  </table>
+		  <br />
+		  
+		  <!-- Conteudo da pagina -->
+		  
+	  </xsl:otherwise>		 
+    </xsl:choose>
+
+       
+  </xsl:template>
+</xsl:stylesheet>

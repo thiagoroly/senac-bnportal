@@ -1,0 +1,1 @@
+Event.observe(window,"load",function(){setTimeout(function(){if($("overlay")){$("overlay").hide()}},200)});

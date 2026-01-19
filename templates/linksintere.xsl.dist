@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
+  <xsl:include href="erro.xsl"/>
+  <xsl:decimal-format decimal-separator="," grouping-separator="."/>
+  <xsl:template match="/">
+
+
+	<xsl:choose>
+      <!-- Se ocorrer erro faça -->
+      <xsl:when test="records/record/geral/record/erro != ''">
+        <xsl:apply-templates select="records/record/geral/record/erro"/>
+      </xsl:when>
+      <!-- Se não ocorrer erro faça -->
+      <xsl:otherwise>
+		
+		<!-- Conteudo da pagina -->
+
+   		<table width="80%" cellspacing="0" cellpadding="0" align="center">
+	  	  <tr>
+			<td class="tdTabin" align="center">
+<p><a href="http://www.eric.ed.gov" target="_blank">ERIC</a><br/>
+É uma biblioteca digital online através do ensino da investigação e da informação. A coleção inclui registros bibliográficos (citações, resumos e outros dados pertinentes) para mais de 1,2 milhões de artigos indexados desde 1966.</p>
+
+<p><a href="http://www.nlm.nih.gov" target="_blank">MEDLINE/PUBMED</a><br/> 
+É a fonte mais abrangente do mundo com informações bibliográficas sobre ciências da vida e biomédicas. Ele contém cerca de 11 milhões de registros de mais de 7.300 diferentes publicações de 1965 a 16 de novembro de 2005. 
+</p>
+
+<p><a href="http://www.scirus.com" target="_blank">Scirus</a><br/> 
+Ferramenta de busca específica para ciência, facilita a pesquisa científica em periódicos e sites da web. Organizado por Elsevier Science, editor de informações científicas.</p> 
+
+<p><a href="http://www.bibli.fae.unicamp.br/fae/pesquisa_acervo_todos_nt.htm" target="_blank">EDUBASE</a><br/> 
+Base de dados de artigos de periódicos nacionais em Educação. Faculdade de Educação da UNICAMP.</p>
+
+<p><a href="http://www.scielo.org/index" target="_blank">SCIELO</a><br/> 
+SciELO - Scientific Electronic Library Online (Biblioteca Científica Eletrônica em Linha) é um modelo para a publicação eletrônica cooperativa de periódicos científicos na Internet. Especialmente desenvolvido para responder às necessidades da comunicação científica nos países em desenvolvimento e particularmente na América Latina e Caribe, o modelo proporciona uma solução eficiente para assegurar a visibilidade e o acesso universal a sua literatura científica.</p> 
+
+<p><a href="http://lattes.cnpq.br" target="_blank">LATTES</a><br/>
+A Plataforma Lattes é a base de dados de currículos e instituições das áreas de Ciência e Tecnologia.</p> 
+
+<p><a href="http://www.periodicos.capes.gov.br/portugues/index.jsp" target="_blank">CAPES</a><br/>
+O Portal .periodicos. CAPES oferece acesso aos textos completos de artigos de mais de 11.419 revistas internacionais, nacionais e estrangeiras, e a mais de 90 bases de dados com resumos de documentos em todas as áreas do conhecimento. Inclui também uma seleção de importantes fontes de informação acadêmica com acesso gratuito na Internet. </p>
+
+<p><a href="http://livre.cnen.gov.br/Inicial.asp" target="_blank">LIVRE CNEN</a><br/>
+Livre! é o portal desenvolvido pela CNEN - Comissão Nacional de Energia Nuclear, através do CIN - Centro de Informações Nucleares, para facilitar a identificação e o acesso a periódicos eletrônicos de acesso livre na Internet.</p> 
+			</td>
+	  	  </tr>
+		</table>
+		<br/>
+		<!-- Conteudo da pagina -->
+	
+  	  </xsl:otherwise>
+	</xsl:choose>
+
+       
+  </xsl:template>
+</xsl:stylesheet>

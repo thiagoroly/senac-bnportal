@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
+  <xsl:include href="erro.xsl"/>
+  <xsl:decimal-format decimal-separator="," grouping-separator="."/>
+  <xsl:template match="/">
+  	
+		<xsl:variable name="varalias" select="records/record/geral/record/alias" />
+		<xsl:variable name="varlogin_instituicao" select="records/record/geral/record/login_instituicao" />
+		<xsl:variable name="varacao_altera_senha" select="records/record/geral/record/direitos/record/acao_altera_senha" />
+		<xsl:variable name="varfavoritos" select="records/record/geral/record/favoritos" />
+		<xsl:variable name="varad" select="records/record/geral/record/ad" />
+
+		<!-- Conteudo da pagina -->
+		<ul id="menu" style="visibility:hidden; display:block;">
+		  <xsl:if test="records/record/geral/record/verifica_permissao = '1'">
+			<!--
+			<li><a href="javascript:ctygNextPag('', 'home', 'Resp')">Home</a>
+			<ul>
+				    <li><a href="javascript:ctygNextPag('', 'basedados', 'Resp')">Base de Dados on-line</a></li>
+					<li><a href="javascript:ctygNextPag('', 'linksintere', 'Resp')">Links interessantes</a></li>
+					<li><a href="javascript:ctygNextPag('', 'politicas', 'Resp')">Políticas</a></li>
+					<li><a href="javascript:ctygNextPag('', 'regimento', 'Resp')">Regimento</a></li>
+					<li><a href="javascript:ctygNextPag('', 'regulamentos', 'Resp')">Regulamentos</a></li>
+					<li><a href="javascript:ctygNextPag('', 'servicos', 'Resp')">Serviços</a></li>
+				    <li><a href="javascript:ctygNextPag('?acao=geral&amp;uv=vbiblcatus0:categorias:nome;vbibluni0:unidades:nome_unidade&amp;alias={$varalias}', 'sugestaoCompra', 'Resp', true, onCarregadoSugestaoCompra)">Sugestões de Compra</a></li>
+					<li><a href="javascript:ctygNextPag('', 'contato', 'Resp')">Contato</a></li>
+					<li><a href="javascript:ctygNextPag('', 'ajuda', 'Resp')">Ajuda</a></li> 			
+			  </ul>	 
+			</li>
+			-->
+			
+			<xsl:choose>
+			<xsl:when test="records/record/geral/record/logado = 'True'">
+				<li><a href="javascript:void(0)"><label message="usuario"></label></a>
+					<ul>
+						<!--<xsl:choose>
+						  <xsl:when test="records/record/geral/record/usunaocadastrado = 1">-->
+							<li><a href="#acao=dados_usuario&amp;alias={$varalias}&amp;xsl=vbiblusu1"><label message="dadosDoUsuario"></label></a></li>
+						  <!--</xsl:when>
+						  <xsl:otherwise>
+							<li><a href="#acao=dados_usuario&amp;alias={$varalias}&amp;xsl=vbiblalt0&amp;uv=vbibluni0:unidades:nome_unidade;vbibldsi0:dsi:frequencia_dsi;vbiblusutpl0:tipologradouros:cod_tplogradouro;vbiblusu_uf0:unidadesfederativas:cod_uf"><label message="dadosDoUsuario"></label></a></li>
+						  </xsl:otherwise>
+						</xsl:choose>-->
+						<xsl:if test="$varacao_altera_senha = 1">
+							<li><a href="#xsl=vbiblalt1"><label message="alterarSenha"></label></a></li>
+						</xsl:if>
+						<li><a href="#acao=dados_usuario&amp;view=vbiblusu2&amp;alias={$varalias}"><label message="situacaoUsuario"></label></a></li>																																				
+						<li><a href="#acao=historico_emp_lista&amp;alias={$varalias}&amp;xsl=vbiblemp1"><label message="historicoEmprestimos"></label></a></li>													
+						<li><a href="#acao=interesses_usuario&amp;uv=vbiblaco1:areas:tit1&amp;sv=vbiblpacass0:assuntos:tit1&amp;alias={$varalias}&amp;view=vbiblpac0&amp;paginar=0"><label message="areaDeInteresse"></label></a></li>													
+						<!--
+						<li><label message="areaDeInteresse"></label>
+							<ul>
+								<li><a href="#xsl=interesse"><label message="porAssunto"></label></a>
+								</li>
+								<li><a href="#acao=interesses_usuario&amp;uv=vbiblaco1:areas:tit1&amp;sv=vbiblpacass0:assuntos:tit1&amp;alias={$varalias}&amp;view=vbiblpac0&amp;paginar=0"><label message="porArea"></label></a></li>
+							</ul>
+						</li>
+						-->
+						<li><a href="#acao=solicitacao_lista&amp;alias={$varalias}&amp;xsl=solicitacao"><label message="solicitacaoReserva"></label></a></li>
+						<xsl:if test="$varfavoritos = 1">
+							<li><a href="#acao=favoritos&amp;alias={$varalias}&amp;xsl=vbibltit0"><label message="favoritos"></label></a></li>
+						</xsl:if>						
+						<!--xsl:if test="(string-length($varlogin_instituicao) = 0) and ($varad != '1')"-->
+							<li><a href="javascript:cty.history.forward('acao=logout&amp;alias={$varalias}&amp;xsl=login')"><label message="logout"></label></a></li>
+						<!--/xsl:if-->
+					</ul>
+				</li>
+			</xsl:when>
+			<xsl:otherwise>
+				<li>
+					<a href="#xsl=login">
+						<xsl:if test="string-length($varlogin_instituicao) > 0">
+							<xsl:attribute name="href">
+								<xsl:text>javascript:window.location.href = '</xsl:text><xsl:value-of select="$varlogin_instituicao"/><xsl:text>';</xsl:text>
+							</xsl:attribute>
+						</xsl:if><label message="login"></label>
+					</a>
+				</li>
+			</xsl:otherwise>
+			</xsl:choose>					
+	   
+	   		<li><a href="javascript:void(0)"><label message="consulta"></label></a>
+	   			<ul>
+	   				<li><a href="#acao=geral&amp;uv=vbibltip1:tipos:descricao;vbibluni0:unidades:nome_unidade;vbiblidi0:idiomas:nome;vbiblaco0:areas:nome&amp;alias={$varalias}&amp;xsl=consulta"><label message="acervo"></label></a></li>
+	   				<li><a href="#acao=geral&amp;uv=vbiblcur0:cursos:descricao;vbibluni0:unidades:nome_unidade;vbibltip1:tipos:tipo&amp;alias={$varalias}&amp;xsl=consultaMec"><label message="mec"></label></a></li>
+	   			</ul>
+	   		</li>
+	   
+	   		<li><a href="javascript:void(0)"><label message="listas"></label></a>
+		 		<ul>
+					<li><a href="#acao=lista&amp;view=vbiblass0&amp;order=tit1&amp;sv=vbiblass01:remissivas:tipo_rel desc,class_ord,tit1&amp;alias={$varalias}"><label message="assuntos"></label></a></li>
+					<li><a href="#acao=lista&amp;view=vbiblaut0&amp;order=tit1&amp;sv=vbiblaut01:remissivas:cod_rel&amp;alias={$varalias}"><label message="autores"></label></a></li>
+					<li><a href="#acao=lista&amp;view=vbibledi0&amp;order=tit1&amp;sv=vbibledi01:remissivas:cod_rel&amp;alias={$varalias}"><label message="editores"></label></a></li>
+					<li><a href="#acao=lista&amp;view=vbibltit3&amp;order=tit1&amp;alias={$varalias}"><label message="titulos"></label></a></li>
+					<!--<li><a href="#acao=lista&amp;view=vbibluni0&amp;order=tit1&amp;alias={$varalias}&amp;xsl=vbibluni1">Unidades</a></li>-->
+					<!--<li><a href="#acao=lista&amp;view=vbiblusu0&amp;order=tit1&amp;alias={$varalias}&amp;xsl=vbiblusu0">Usuários</a></li>-->
+					<li><a href="#acao=lista&amp;view=vbiblidi0&amp;order=tit1&amp;alias={$varalias}"><label message="idiomas"></label></a></li>						
+		 		</ul>
+	   		</li>
+							
+	   		<li><a href="javascript:void(0)"><label message="estatisticas"></label></a>
+	   			<ul>
+	   				<li><a href="#acao=perfil_acervo&amp;unidade=9999&amp;alias={$varalias}&amp;xsl=vbiblqta1"><label message="perfilAcervo"></label></a></li>
+	   				<li><a href="#acao=lista&amp;view=vbiblemc0&amp;pagina_qta=15&amp;order=tot_consult desc&amp;alias={$varalias}"><label message="expMaisConsultados"></label></a></li> 								   				
+	   				<li><a href="#acao=mais_emprestados&amp;tipo=ACE&amp;alias={$varalias}&amp;view=vbiblome0"><label message="obrasMaisEmprestadas"></label></a></li>
+					<li><a href="#acao=mais_emprestados&amp;tipo=ACE&amp;alias={$varalias}&amp;view=vbiblomc0"><label message="obrasMaisConsultadas"></label></a></li>
+	   				<li><a href="#acao=mais_emprestados&amp;tipo=FAS&amp;alias={$varalias}&amp;view=vbiblfme0"><label message="fascMaisEmprestados"></label></a></li>
+	   			</ul>
+	  		 </li>
+	
+	   		<li><a href="#acao=busca_per&amp;alias={$varalias}&amp;xsl=vbiblper0"><label message="periodicos"></label></a>
+	   		</li>	
+	
+	  		<li><a href="javascript:void(0)"><label message="novasAquisicoes"></label></a>
+	  			<ul>
+				    <li><a href="#acao=nova_aquisicao&amp;tipo=ART,HEM,PLV,PTA,PTC,PTD,PTF&amp;view=vbibltit0&amp;order=codigo desc&amp;alias={$varalias}"><label message="analiticos"></label></a></li>
+	  		 		<li><a href="#acao=nova_aquisicao&amp;tipo=APO,AUT,BUR,CAR,CAT,DEL,DIN,DIS,DOC,EQP,FOL,IOR,JOG,LIT,LIV,LRA,LTE,MAN,MFL,MON,NTC,OFI,PRO,PRT,RFR,RTE,TES,TFG,TGI,TRA&amp;view=vbibltit0&amp;order=codigo desc&amp;alias={$varalias}"><label message="livros"></label></a></li>
+	  		 		<li><a href="#acao=nova_aquisicao&amp;tipo=DVD,FVD,VDL,CDG,CDR,DQT,SIT,SOF,FTS,RPA,SDE,CDS,DSN,FTA&amp;view=vbibltit0&amp;order=codigo desc&amp;alias={$varalias}"><label message="multimidias"></label></a></li>
+	  		 		<li><a href="#acao=nova_aquisicao&amp;tipo=FAS&amp;view=vbiblnaqp0&amp;order=codigo desc&amp;alias={$varalias}"><label message="periodicos"></label></a></li>
+					<li><a href="#acao=geral&amp;uv=vbiblcatus0:categorias:nome;vbibluni0:unidades:nome_unidade&amp;alias={$varalias}&amp;xsl=sugestaoCompra"><label message="sugestoesCompra"></label></a></li>
+	  			</ul>
+	   		</li>	
+		  </xsl:if>
+		  <xsl:if test="records/record/geral/record/verifica_permissao != '1'">
+			<li>
+				<a href="#xsl=login">
+					<xsl:if test="string-length($varlogin_instituicao) > 0">
+						<xsl:attribute name="href">
+							<xsl:text>javascript:window.location.href = '</xsl:text><xsl:value-of select="$varlogin_instituicao"/><xsl:text>';</xsl:text>
+						</xsl:attribute>
+					</xsl:if><label message="login"></label>
+				</a>
+			</li>
+		</xsl:if>
+
+	   	</ul>
+		<!-- Conteudo da pagina -->
+       
+  </xsl:template>
+</xsl:stylesheet>

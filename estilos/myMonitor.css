@@ -1,0 +1,68 @@
+#myMonitor{
+	position:absolute;
+	background-color:#3b5a95;
+	cursor:pointer;
+	z-index: 100000;
+	opacity:0.80;
+	-moz-opacity: 0.80;
+	filter: alpha(opacity=80);
+}
+
+#myMonitor #handle{
+	 color:white;
+	 cursor:pointer;
+	 display:block;
+	 padding:3px;
+}
+
+#myMonitor #handle #close{
+	 text-align: right;
+	 background-color: #FFFFFF;
+	 color: #3B5A95;
+	 border: 1px #3B5A95 solid; 
+	 padding:1px 4px 1px 4px;
+	 font-weight: bold;
+	 margin-left: 10px
+}
+
+#myMonitor #repository{
+	background-color:white;
+	overflow: auto;
+	position:relative;
+	height:100px;
+	border:1px solid #3b5a95;
+	cursor:text;
+}
+
+#myMonitor #repository #item{
+	display:block;
+	position:relative;
+	padding:3px;
+	border-top: 1px solid #d7d7d7;
+	background-color: #f7f6f6;
+	background-image: url(../imagens/bgMonitorItem.gif);
+	background-repeat: repeat-x;
+	background-position: top;
+	color: black;
+}
+
+.ItemListaloading{
+	background-image: url(../imagens/loading2.gif);
+	width: 16px;
+	height: 16px;
+	float: left;
+	margin-right: 4px;	
+}
+
+#myMonitor #splitBottom{
+	height: 10px;
+	background-color: black;
+	cursor: nw-resize;
+}
+
+/*#splitRight{
+	width: 10px;
+	background-color: black;
+	cursor: e-resize;	
+	float: right;
+}*/

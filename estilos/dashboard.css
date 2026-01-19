@@ -1,0 +1,119 @@
+*{
+	font-family: Arial, Verdana, Helvetica, sans-serif;
+	font-size:11px;
+}
+
+a
+{
+	color: #3E91E5;
+	text-decoration: none;
+	border:0px;
+	font-weight:lighter;
+}
+
+a:hover
+{
+	color: #3E91E5;
+	text-decoration: underline;
+	border:0px;
+	font-weight:lighter
+}
+
+body.BgDashboard{
+	margin:0px;
+	overflow: hidden;	
+	background-color: #2250ab;
+	background-image: url(../imagens/bgDashboard.gif);
+	background-position: left top ;
+	background-repeat:repeat-x;
+}
+
+.BgDashboard a.Versao{
+	text-decoration:none;
+	font-size:10px;
+	color:#FFFFFF;
+}
+
+.BgDashboard a.Versao:hover{
+	text-decoration:underline;
+	font-size:10px;
+	color:#FFFFFF;
+}
+
+.BgDashboard div#Resp{
+	margin:24px;
+}
+
+.Linha3Pontos{
+	margin:0px;
+	padding:0px;
+	background-image: url(../imagens/bgTresPontos2.gif);
+	background-position: left;
+	background-repeat:repeat-x;
+	background-position:0 1px;
+	height: 4px;
+}
+
+div.Titulo{
+	margin: 12px 0 0 0;
+	color: #FFFFFF;
+	font-size: 35px;
+	font-weight: bold;
+	font-style: italic;
+	text-align: center;
+}
+
+div.Linha {
+	background-image: url(../imagens/titLinhaDetalhe.gif);
+	background-position: bottom;
+	background-repeat:repeat-x;
+	height: 1px;
+	margin: 0px 12px 5px 12px; 
+}
+
+div#carregando{
+	position: absolute;
+	left: 0;
+	width: 100%;
+	z-index: 100;
+	text-align: center;
+	line-height: 0;
+	/*margin-left:auto;
+	margin-right:auto;
+	background-color:#D6D6D6;
+	width:32px;
+	height:32px;
+	left:50%;
+	top:50%;
+	margin-left:-16px;
+	margin-top:-16px;*/
+}
+
+.Destaque{
+	font-size:30px;
+	color:#FFFFFF;
+	font-weight:bold;
+}
+
+td.Label {
+	color: #FFFFFF;
+	font-size: 45px;
+	font-weight: bold;
+	padding: 0 12px 0 12px;
+	text-align: right;
+}
+
+td.Value {
+	color: #FFFFFF;
+	font-size: 45px;
+	text-align: right;
+	padding: 0 12px 0 12px;
+}
+
+div.Value {
+	color: #FFFFFF;
+	font-size: 45px;
+	text-align: left;
+	height: 50px; 
+	overflow: hidden;
+}

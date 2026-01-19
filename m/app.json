@@ -1,0 +1,6 @@
+{
+   "apiUrl": "//biblioteca.sp.senac.br/scripts/bnweb/bnmapi.exe?router=",
+   "searchFieldLists": null,
+   "externalLoginUrl": "https://www.sp.senac.br/login/Login",
+   "externalLoginUrlReturn": "?destino="
+}

@@ -1,0 +1,159 @@
+* {
+	font-family: Arial, Verdana, Helvetica, sans-serif;
+	font-size:11px;
+}
+
+input, select {
+	margin:0px;
+}
+
+body.BgSite{
+	background: url("../imagens/bgTresPontos.gif") scroll 50% 0 #FFFFFF;
+	margin:0px;
+	left: 0px;
+    position: absolute;
+    right: 0px;
+	word-wrap: break-word;
+}
+
+div#corpo {
+	background-color: #FFFFFF;
+	border: 1px solid #3B5A95;
+	max-width: 100% !important;
+	width: 280px;
+	margin-left: auto;
+	margin-right: auto;	
+}
+
+div#corpo #cabecalho {
+	background-color: #002f9d;
+	color: #FFFFFF;
+	vertical-align: middle;
+	font-size: 14px;
+	font-weight:bold;
+	border-bottom: 
+}
+
+div#corpo #cabecalho a{
+	color: #FFFFFF;
+	font-size: 12px;
+	text-decoration:none;
+	font-weight:normal;
+}
+
+div#corpo #cabecalho a:hover{
+	color: #FFFFFF;
+	font-size: 12px;
+	text-decoration:underline;
+	font-weight:normal;
+}
+
+div#corpo #cabecalho span#menu{
+	padding-left:70px;	
+}
+
+div#corpo #resp {
+	margin: 0 4px 0 4px;
+}
+
+div#corpo #resp .Titulo{
+	margin: 3px 0 5px 0;
+	
+}
+
+div#corpo #resp .Voltar{
+	margin-top: 3px;
+}
+
+div#corpo #rodape {
+	border-top: 1px solid #DDDDDD;
+	margin: 0 4px 0 4px;
+	padding: 4px 0 4px 0;
+	text-align: center;
+	color: #858585;
+	font-size: 9px;
+}
+
+input.Edit{
+	background: #F9FBFF;
+    border: 1px solid #6983B8;
+}
+
+.extensao{
+	float:left; 
+	position: absolute; 
+	top: -103px; 
+	!top: 13px;
+	left: -2px; 
+	color: #FFFFFF; 
+	border: 1px solid #6983B8; 
+	background-color: #133984; 
+	padding: 3px 10px 3px 10px;
+	opacity:0.80;
+	-moz-opacity: 0.80;
+	filter: alpha(opacity=80);
+	cursor:pointer;
+	text-decoration:none;
+}
+
+img.RefFotos{
+	margin:2px; 
+	border:1px #6983B8 solid	
+}
+
+.labelEdit{
+	text-align:right;
+	color:#858585;
+	vertical-align: top;
+	whitespace:nowrap;
+}
+
+.textErro{
+	color: #ff0000;
+}
+
+.textMsg{
+	color: #007d00;
+}
+
+input.button{
+	border: 1px #6983B8 solid;
+	color:#000000;
+	font-size:11px;
+    font-weight:normal;
+    padding-top: 1px;
+    padding-bottom: 1px;
+	text-decoration:none;
+	text-align:center;	
+	cursor:pointer;
+	margin:0px;
+}
+
+.CabecResul{
+	background-color:#EEEEEE;
+	color:#133984;
+	font-weight:bold;
+	text-align:left;
+}
+
+.RodapeResul {
+	background-color:#EEEEEE;
+	color:#133984;
+	font-weight:bold;
+}
+
+.MioloResul{
+	background-color:#FFFFFF;
+	border: 2px solid #EEEEEE;
+	margin: 2px 0 2px 0;
+}
+
+.ResulImpar {
+	background-color:#f5f5f5;	
+	text-align:left;
+}
+
+.ResulPar {
+	background-color:#FFFFFF;	
+	text-align:left;
+}

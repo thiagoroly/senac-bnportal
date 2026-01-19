@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
+  <xsl:include href="erro.xsl"/>
+  <xsl:decimal-format decimal-separator="," grouping-separator="."/>
+  <xsl:template match="/">
+
+	<xsl:choose>
+      <!-- Se ocorrer erro faça -->
+      <xsl:when test="records/record/geral/record/erro != ''">
+        <xsl:apply-templates select="records/record/geral/record/erro"/>
+      </xsl:when>
+      <!-- Se não ocorrer erro faça -->
+      <xsl:otherwise>
+		
+		<!-- Conteudo da pagina -->
+
+   		<table width="80%" cellspacing="0" cellpadding="0" align="center">
+	  	  <tr>
+			<td class="tdTabin" align="center"><b>Como fazer uma busca mais eficiente?</b> 
+
+<p>Para fazer uma busca mais eficiente, o BNPortal possui, além dos campos específicos para determinadas informações como material, autor, título, editor, assunto, tema livre e idioma, operadores de busca que ajudam a você informar exatamente o que está procurando.</p> 
+
+<p><b>O que são os operadores de busca?</b></p> 
+
+<p>Os operadores de busca são símbolos que você deve utilizar para informar os critérios da consulta do BNPortal. Com eles você diz exatamente o que quer e o que não quer que apareça como resultado.</p> 
+
+<p><b>Busca por Remissivas?</b></p>  
+
+<p>Para busca por remissivas utilizar aspas (")<br/>
+Ex.: "Casamento" ver matrimônio</p>
+
+<p>Veja abaixo a tabela dos operadores de busca que o BNPortal suporta:</p>
+</td>
+	  	  </tr>
+		</table>
+		<br />
+		<table width="80%" cellspacing="0" cellpadding="2" align="center">
+	  	  <tr class="tdTabin">
+			<td align="center"><b>Oper.</b></td>
+			<td align="center"><b>Sign.</b></td>
+			<td><b>Exemplo</b></td>
+			<td><b>Resultado</b></td>
+	  	  </tr>
+		  <tr class="tdTabin" bgcolor="#EFEFEF">
+			<td align="center">+</td>
+			<td align="center">OU</td>
+			<td>água + solo</td>
+			<td>tenha água, solo ou os dois</td>
+	  	  </tr>
+		  <tr class="tdTabin">
+			<td align="center">^</td>
+			<td align="center">NÃO</td>
+			<td>água ^ solo</td>
+			<td>tenha água e não tenha solo</td>
+	  	  </tr>
+		  <tr class="tdTabin" bgcolor="#EFEFEF">
+			<td align="center">*</td>
+			<td align="center">E</td>
+			<td>água * solo</td>
+			<td>tenha água e solo</td>
+	  	  </tr>
+		  <tr class="tdTabin">
+			<td align="center">$</td>
+			<td align="center"></td>
+			<td>educ$</td>
+			<td>que tenha palavras iniciadas por educ</td>
+	  	  </tr>
+		  <tr class="tdTabin" bgcolor="#EFEFEF">
+			<td align="center">/</td>
+			<td class="tdTabin" align="center"></td>
+			<td>água/autor</td>
+			<td>que tenha água no campo autor</td>
+	  	  </tr>
+		  <tr class="tdTabin">
+			<td align="center">""</td>
+			<td align="center"></td>
+			<td>"água no solo"</td>
+			<td>que tenha a frase água no solo</td>
+	  	  </tr>
+		</table>
+		<br />
+		
+		<!-- Conteudo da pagina -->
+	
+  	  </xsl:otherwise>
+	</xsl:choose>
+
+       
+  </xsl:template>
+</xsl:stylesheet>
